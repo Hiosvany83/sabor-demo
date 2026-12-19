@@ -1,231 +1,575 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabor — Restaurant &amp; Café</title>
-  <meta name="description" content="Sabor v2 — an editorial restaurant & café template: full-bleed photography, display serif type, a menu that reads like a page, and reservations in one tap. Demo content; replace with your own photos, dishes and prices.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor — Cocina contemporánea | Reservas</title>
+<meta name="description" content="Sabor. Cocina contemporánea de temporada, menú editorial y reservas por WhatsApp.">
+<meta property="og:title" content="Sabor — Cocina contemporánea">
+<meta property="og:description" content="Producto de temporada, fuego lento y una mesa que se reserva en un minuto.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hiosvany83.github.io/sabor-demo/assets/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1712'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23f6f1e7' text-anchor='middle' font-style='italic'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://hiosvany83.github.io">
+<link rel="preload" as="image" href="https://hiosvany83.github.io/sabor-demo/assets/img/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --bg2:#efe6d6; --ink:#1a1712; --muted:#6f6455;
+  --accent:#b5502a; --accent-ink:#fff7ee; --line:rgba(26,23,18,.16);
+  --card:#fffaf1; --dark:#171310; --dark-ink:#f6f1e7;
+  --radius:20px; --max:1180px;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#12100d; --bg2:#1a1712; --ink:#f2ead9; --muted:#b3a58d;
+  --accent:#e07a4a; --line:rgba(242,234,217,.18); --card:#1d1913;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(var(--max),92vw);margin-inline:auto}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,5.5vw,3.6rem)}
+h2 em,h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lead{color:var(--muted);max-width:56ch;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-solid{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,color .3s;color:#fff7ee}
+header.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.logo{font-family:var(--serif);font-size:1.7rem;font-style:italic;text-decoration:none;line-height:1}
+.logo span{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:.9rem;font-weight:500;opacity:.92}
+.nav-links a:hover{opacity:1;color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:18px;height:18px}
+.nav .btn{padding:.65rem 1.2rem}
+@media(max-width:820px){.nav-links{display:none}.nav .btn{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff7ee;overflow:hidden;background:var(--dark)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42),rgba(10,8,6,.08) 38%,rgba(10,8,6,.78) 88%)}
+.hero-inner{position:relative;z-index:2;padding:9rem 0 4.5rem;width:min(var(--max),92vw);margin-inline:auto}
+.hero .eyebrow{color:#f0b48f}
+.hero h1{font-size:clamp(3.4rem,11vw,8.2rem);margin:.6rem 0 1rem;max-width:9ch}
+.hero h1 em{color:#f0b48f}
+.hero p{max-width:48ch;color:rgba(255,247,238,.88);font-size:1.08rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,247,238,.3);font-size:.88rem}
+.hero-meta b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600}
+.scroll-hint{position:absolute;right:4vw;bottom:2rem;z-index:2;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+@media(max-width:640px){.scroll-hint{display:none}.hero-inner{padding-bottom:3rem}}
+
+/* Marquee */
+.marquee{background:var(--dark);color:var(--dark-ink);overflow:hidden;padding:.9rem 0;border-block:1px solid rgba(255,255,255,.08)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:scroll 28s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.05rem;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:end;margin-bottom:3rem}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr}}
+
+/* Manifiesto */
+.manifiesto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.manifiesto figure{border-radius:var(--radius);overflow:hidden}
+.manifiesto img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.manifiesto figcaption{font-size:.82rem;color:var(--muted);padding-top:.7rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.stats b{font-family:var(--serif);font-size:2rem;display:block;line-height:1}
+.stats span{font-size:.82rem;color:var(--muted)}
+@media(max-width:820px){.manifiesto{grid-template-columns:1fr}.manifiesto img{aspect-ratio:16/10}}
+
+/* Menú */
+#menu{background:var(--bg2)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.4rem}
+.tab{padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--sans);font-weight:500;font-size:.92rem;cursor:pointer;transition:.2s}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+@media(max-width:820px){.menu-grid{grid-template-columns:1fr}}
+.dish{display:grid;grid-template-columns:auto 1fr auto;gap:0 .9rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.dish .num{font-size:.75rem;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+.dish h3{font-size:1.22rem}
+.dish p{grid-column:2;color:var(--muted);font-size:.9rem;margin-top:.2rem;max-width:44ch}
+.dish .price{font-family:var(--serif);font-size:1.2rem;font-weight:600;white-space:nowrap}
+.dish .tag{display:inline-block;margin-left:.5rem;padding:.12rem .55rem;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.menu-note{margin-top:2rem;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem}
+.dish[hidden]{display:none}
+
+/* Galería */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.gallery figure{overflow:hidden;border-radius:var(--radius);cursor:zoom-in;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:1rem;bottom:.8rem;color:#fff7ee;font-family:var(--serif);font-style:italic;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.g-a{grid-column:span 7;aspect-ratio:16/10}.g-b{grid-column:span 5;aspect-ratio:16/10}
+.g-c{grid-column:span 4;aspect-ratio:4/5}.g-d{grid-column:span 4;aspect-ratio:4/5}.g-e{grid-column:span 4;aspect-ratio:4/5}
+@media(max-width:760px){.g-a,.g-b{grid-column:span 12}.g-c,.g-d,.g-e{grid-column:span 6;aspect-ratio:1}.g-e{grid-column:span 12;aspect-ratio:16/9}}
+
+/* Chef */
+#chef{background:var(--dark);color:var(--dark-ink)}
+#chef .lead{color:rgba(246,241,231,.72)}
+.chef-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.chef-grid img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);font-style:italic;line-height:1.3;margin:1.6rem 0}
+blockquote footer{font-family:var(--sans);font-style:normal;font-size:.88rem;color:rgba(246,241,231,.65);margin-top:1rem}
+@media(max-width:820px){.chef-grid{grid-template-columns:1fr}.chef-grid img{aspect-ratio:16/10}}
+
+/* Reservas */
+.reserva-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+@media(max-width:860px){.reserva-grid{grid-template-columns:1fr}}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.2rem);display:grid;gap:1rem}
+.field{display:grid;gap:.35rem}
+.field label{font-size:.82rem;font-weight:600;letter-spacing:.04em}
+.field input,.field select,.field textarea{padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.form-hint{font-size:.82rem;color:var(--muted)}
+.hours{list-style:none;border-top:1px solid var(--line);margin-top:1.6rem}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours li.today{font-weight:600;color:var(--accent)}
+.open-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:500;margin-top:1.2rem}
+.open-badge i{width:8px;height:8px;border-radius:50%;background:#9a8f7a}
+.open-badge.is-open i{background:#3d9a50;box-shadow:0 0 0 4px rgba(61,154,80,.18)}
+
+/* Footer */
+footer.site{background:var(--dark);color:var(--dark-ink);padding:4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer.site h3{font-size:1rem;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;color:#f0b48f}
+footer.site p,footer.site a{color:rgba(246,241,231,.78);font-size:.95rem;text-decoration:none}
+footer.site a:hover{color:#fff}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.14);margin-top:3rem;padding-top:1.4rem;font-size:.82rem;color:rgba(246,241,231,.55)}
+.big-word{font-family:var(--serif);font-style:italic;font-size:clamp(4rem,14vw,11rem);line-height:.95;color:rgba(246,241,231,.14);text-align:center;margin-top:2.5rem;user-select:none}
+
+/* WhatsApp flotante + lightbox */
+.wa-float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:transform .2s}
+.wa-float:hover{transform:translateY(-3px) scale(1.04)}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(10,8,6,.92);display:none;place-items:center;padding:4vw}
+.lightbox.open{display:grid}
+.lightbox img{max-height:86svh;border-radius:14px}
+.lightbox button{position:absolute;top:1.2rem;right:1.2rem;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.lightbox figcaption{color:#f6f1e7;text-align:center;margin-top:1rem;font-family:var(--serif);font-style:italic}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.marquee-track{animation:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 
-  <!-- ============ Header ============ -->
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top">Sabor<span>Restaurant &amp; Café — Est. 2013</span></a>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#menu">Menu</a>
-        <a href="#house">The House</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#reserve">Reserve</a>
-      </nav>
-      <div class="header-actions">
-        <a class="btn btn-small" href="https://wa.me/5353332747?text=Hello%20Sabor%2C%20I%27d%20like%20to%20book%20a%20table.">Reserve</a>
-        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">Menu</button>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Sabor, inicio">Sabor<span>.</span></a>
+    <nav aria-label="Principal">
+      <ul class="nav-links">
+        <li><a href="#casa">La casa</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#chef">Chef</a></li>
+        <li><a href="#reservas">Horarios</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar a modo oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a class="btn btn-solid" href="#reservas">Reservar mesa</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" src="https://hiosvany83.github.io/sabor-demo/assets/img/hero.jpg" alt="Plato de autor de Sabor servido en mesa" fetchpriority="high">
+    <div class="hero-inner">
+      <p class="eyebrow" data-reveal>Cocina contemporánea · Desde 2016</p>
+      <h1 data-reveal>El sabor se <em>recuerda.</em></h1>
+      <p data-reveal>Producto de temporada, fuego lento y una carta corta que cambia con el mercado. Reserva en un minuto por WhatsApp, sin registro y sin esperas.</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-solid" href="#reservas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          Reservar por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#menu">Ver el menú</a>
+      </div>
+      <div class="hero-meta" data-reveal>
+        <div><b>4,9 / 5</b>1.240 reseñas</div>
+        <div><b>12 platos</b>Carta de temporada</div>
+        <div><b>Mar — Dom</b>13:00–16:00 · 20:00–23:30</div>
       </div>
     </div>
-  </header>
+    <span class="scroll-hint" aria-hidden="true">Desliza</span>
+  </div>
 
-  <main id="top">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Producto de mercado</span><span>·</span><span>Fuego lento</span><span>·</span><span>Carta corta</span><span>·</span><span>Pan de la casa</span><span>·</span><span>Vinos naturales</span><span>·</span><span>Postres propios</span><span>·</span>
+    </div>
+  </div>
 
-    <!-- ============ Hero: the photograph does the talking ============ -->
-    <section class="hero">
-      <img class="hero-img" src="assets/img/hero.jpg" alt="Grilled fish, roasted vegetables and bread on a wooden table at golden hour">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="kicker">Seasonal kitchen · Wood-fired · Natural wine</p>
-        <h1>Slow food,<br><em>long tables.</em></h1>
-        <p class="lede">A neighbourhood restaurant and café. Market-fresh cooking from sunrise coffee to candle-lit dinners — one room, twelve years, no shortcuts.</p>
-        <div class="hero-cta">
-          <a class="btn btn-solid" href="#menu">See the menu</a>
-          <a class="btn btn-ghost" href="#reserve">Reserve a table</a>
-        </div>
-        <p class="hero-hours"><span>Mon–Fri · 9:00–23:00</span><span>Sat–Sun · 10:00–24:00</span><span>123 Olive Street, Old Town</span></p>
-      </div>
-    </section>
-
-    <!-- ============ From the kitchen ============ -->
-    <section class="section" id="kitchen">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">From the kitchen</p>
-          <h2>The plates guests<br>come back for</h2>
-          <p class="section-dek">Cooked to order, every single day. Three dishes, three photographs — swap them for your own and the page is yours.</p>
-        </div>
-        <div class="dish-grid">
-          <article class="dish">
-            <img src="assets/img/pasta.jpg" alt="Handmade tagliatelle with tomato sauce, basil and parmesan">
-            <div class="dish-body">
-              <div class="dish-top"><h3>Garden Tagliatelle</h3><span class="price">$18</span></div>
-              <p>Hand-cut pasta, slow tomato sugo, basil and aged parmesan.</p>
-              <p class="dish-tag">Vegetarian</p>
-            </div>
-          </article>
-          <article class="dish">
-            <img src="assets/img/hero.jpg" alt="Wood-fired whole fish with lemon, rosemary and roasted vegetables">
-            <div class="dish-body">
-              <div class="dish-top"><h3>Catch of the Day</h3><span class="price">$26</span></div>
-              <p>Wood-fired whole fish, charred lemon, rosemary and market vegetables.</p>
-              <p class="dish-tag">Chef&rsquo;s signature</p>
-            </div>
-          </article>
-          <article class="dish">
-            <img src="assets/img/dessert.jpg" alt="Warm chocolate fondant with vanilla ice cream and berries">
-            <div class="dish-body">
-              <div class="dish-top"><h3>Chocolate Fondant</h3><span class="price">$11</span></div>
-              <p>Warm dark-chocolate fondant, vanilla bean ice cream, macerated berries.</p>
-              <p class="dish-tag">Guest favourite</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Menu: reads like a page ============ -->
-    <section class="section section-tint" id="menu">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">The menu</p>
-          <h2>One page, no noise</h2>
-          <p class="section-dek">Demo dishes and prices — replace them with yours. The layout is the point: dotted leaders, honest prices, nothing shouting.</p>
-        </div>
-        <div class="menu-columns">
-          <div class="menu-group">
-            <h3>To start</h3>
-            <ul class="menu-list">
-              <li><div class="mi"><h4>Marinated Olives &amp; Bread</h4><span class="dots"></span><span class="price">$7</span></div><p>House olives, warm sourdough, cold-pressed oil.</p></li>
-              <li><div class="mi"><h4>Roasted Tomato Soup</h4><span class="dots"></span><span class="price">$9</span></div><p>Slow-roasted tomatoes, basil oil, grilled bread.</p></li>
-              <li><div class="mi"><h4>Burrata &amp; Figs</h4><span class="dots"></span><span class="price">$13</span></div><p>Creamy burrata, fresh figs, honey, cracked pepper.</p></li>
-            </ul>
-            <h3>Mains</h3>
-            <ul class="menu-list">
-              <li><div class="mi"><h4>Garden Tagliatelle</h4><span class="dots"></span><span class="price">$18</span></div><p>Hand-cut pasta, slow tomato sugo, basil, parmesan.</p></li>
-              <li><div class="mi"><h4>Catch of the Day</h4><span class="dots"></span><span class="price">$26</span></div><p>Wood-fired whole fish, charred lemon, rosemary.</p></li>
-              <li><div class="mi"><h4>Herb-Seared Salmon</h4><span class="dots"></span><span class="price">$24</span></div><p>Atlantic salmon, caper butter, charred lemon, dill.</p></li>
-            </ul>
-          </div>
-          <div class="menu-group">
-            <h3>To finish</h3>
-            <ul class="menu-list">
-              <li><div class="mi"><h4>Chocolate Fondant</h4><span class="dots"></span><span class="price">$11</span></div><p>Warm fondant, vanilla bean ice cream, berries.</p></li>
-              <li><div class="mi"><h4>Lemon Tart</h4><span class="dots"></span><span class="price">$9</span></div><p>Burnt meringue, candied peel, crème fraîche.</p></li>
-              <li><div class="mi"><h4>Affogato</h4><span class="dots"></span><span class="price">$6</span></div><p>House espresso poured over vanilla ice cream.</p></li>
-            </ul>
-            <h3>To drink</h3>
-            <ul class="menu-list">
-              <li><div class="mi"><h4>House Coffee</h4><span class="dots"></span><span class="price">$4</span></div><p>Our own roast — espresso, cortado, café con leche.</p></li>
-              <li><div class="mi"><h4>Natural Wine, glass</h4><span class="dots"></span><span class="price">$9</span></div><p>Rotating low-intervention list; ask what&rsquo;s open.</p></li>
-              <li><div class="mi"><h4>Fresh Lemonade</h4><span class="dots"></span><span class="price">$5</span></div><p>Lemon, mint, a little honey. No syrup, no fuss.</p></li>
-            </ul>
-          </div>
-        </div>
-        <p class="menu-note">Menus change with the market. Ask your server what came in this morning.</p>
-      </div>
-    </section>
-
-    <!-- ============ The house ============ -->
-    <section class="section" id="house">
-      <div class="wrap split">
-        <figure class="split-photo">
-          <img src="assets/img/interior.jpg" alt="The Sabor dining room at dusk, wooden tables and rattan lamps">
-          <figcaption>Our dining room at dusk — the same light, every evening.</figcaption>
-        </figure>
-        <div class="split-text">
-          <p class="kicker">Our story</p>
-          <h2>A small dining room<br>with a big heart</h2>
-          <p>Sabor began as a family café with six tables and one stubborn idea: food should be honest, seasonal and shared. Twelve years later the dining room is bigger, but the idea hasn&rsquo;t changed.</p>
-          <p>We buy from local farmers every morning, bake our bread in-house and roast our own coffee — so everything on your table travelled less than a day to reach it.</p>
-          <p>Every morning starts at the market, before the shutters go up. The menu is written after the walk, not before it — whatever came in freshest is what we cook that day.</p>
-          <dl class="stats">
-            <div><dt>12+</dt><dd>Years of service</dd></div>
-            <div><dt>48</dt><dd>Dishes on the menu</dd></div>
-            <div><dt>15k</dt><dd>Happy guests a year</dd></div>
-          </dl>
-        </div>
-      </div>
-      <figure class="story-wide">
-        <img src="assets/img/chef.jpg" alt="The chef choosing tomatoes and herbs at the morning market">
-        <figcaption>The morning market — where the menu is decided.</figcaption>
+  <!-- LA CASA -->
+  <section id="casa">
+    <div class="wrap manifiesto">
+      <figure data-reveal>
+        <img src="https://hiosvany83.github.io/sabor-demo/assets/img/interior.jpg" alt="Interior cálido del restaurante Sabor" loading="lazy">
+        <figcaption>El comedor: madera, luz baja y 38 asientos.</figcaption>
       </figure>
-    </section>
-
-    <!-- ============ Gallery: photographs only ============ -->
-    <section class="section section-tint" id="gallery">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Gallery</p>
-          <h2>The room, the food,<br>the light</h2>
-          <p class="section-dek">Every tile here is a real photograph. No gradient placeholders, no emoji — a gallery that sells the room.</p>
-        </div>
-        <div class="gallery-grid">
-          <figure class="g-wide"><img src="assets/img/hero.jpg" alt="Shared dishes on a wooden table at golden hour"><figcaption>The table, at golden hour</figcaption></figure>
-          <figure><img src="assets/img/interior.jpg" alt="Dining room with warm pendant lamps"><figcaption>The dining room</figcaption></figure>
-          <figure><img src="assets/img/pasta.jpg" alt="Tagliatelle with tomato and basil"><figcaption>Tagliatelle, to order</figcaption></figure>
-          <figure><img src="assets/img/dessert.jpg" alt="Chocolate fondant with ice cream"><figcaption>Something sweet</figcaption></figure>
-          <figure><img src="assets/img/detail.jpg" alt="Olive oil poured over grilled fish with lemon and herbs"><figcaption>The finishing touch</figcaption></figure>
-          <figure><img src="assets/img/chef.jpg" alt="The chef at the morning market"><figcaption>The morning market</figcaption></figure>
+      <div data-reveal>
+        <p class="eyebrow">La casa</p>
+        <h2 style="margin:.7rem 0 1.1rem">Una cocina pequeña, una idea <em>clara.</em></h2>
+        <p class="lead">Compramos cada mañana, cocinamos lo que el mercado da y servimos una carta corta que dominamos plato a plato. Sin atajos: fondos de 12 horas, pan fermentado en casa y postres que salen de nuestro horno.</p>
+        <div class="stats">
+          <div><b>9</b><span>años de casa</span></div>
+          <div><b>38</b><span>asientos</span></div>
+          <div><b>12 h</b><span>de fondo diario</span></div>
         </div>
       </div>
-    </section>
-
-    <!-- ============ Reserve ============ -->
-    <section class="section section-dark" id="reserve">
-      <div class="wrap narrow">
-        <div class="section-head">
-          <p class="kicker">Reservations</p>
-          <h2>Hungry? Your table<br>is waiting.</h2>
-          <p class="section-dek">Book in under a minute on WhatsApp — or just walk in. We always keep a few tables for spontaneous guests.</p>
-        </div>
-        <form class="reserve-form" id="reserveForm">
-          <div class="field">
-            <label for="rName">Name</label>
-            <input id="rName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="rDate">Date</label>
-              <input id="rDate" name="date" type="date" required>
-            </div>
-            <div class="field">
-              <label for="rGuests">Guests</label>
-              <select id="rGuests" name="guests">
-                <option>2 people</option>
-                <option>1 person</option>
-                <option>3 people</option>
-                <option>4 people</option>
-                <option>5 people</option>
-                <option>6+ people</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="rNotes">Anything we should know? <span class="optional">(optional)</span></label>
-            <input id="rNotes" name="notes" type="text" placeholder="Allergies, a quiet corner, a birthday…">
-          </div>
-          <button class="btn btn-solid btn-block" type="submit">Reserve on WhatsApp</button>
-          <p class="form-note">Opens WhatsApp with your booking already written. No account, no waiting on hold.</p>
-        </form>
-        <div class="visit">
-          <div><h3>Visit</h3><p>123 Olive Street, Old Town<br>Mon–Fri 9:00–23:00 · Sat–Sun 10:00–24:00<br>Kitchen closes 30 minutes earlier.</p></div>
-          <div><h3>Contact</h3><p>Phone / WhatsApp: +53 5333 2747<br>Email: hgomezlabrada@gmail.com</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ Footer ============ -->
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p class="footer-mark">Sabor <span>Restaurant &amp; Café</span></p>
-      <p>Seasonal cooking, honest coffee and a dining room built for long conversations — in the heart of the neighbourhood since 2013.</p>
-      <p class="footer-demo">Demo de plantilla · los datos del restaurante son de ejemplo</p>
-      <p class="footer-demo">Demo template — Sabor v2 by HaPpy Web. Photos, dishes and prices are samples: replace them with your own.</p>
-      <p class="footer-copy">© <span class="js-year">2026</span> Sabor Restaurant &amp; Café. All rights reserved.</p>
     </div>
-  </footer>
+  </section>
 
-  <a class="mobile-cta" href="#reserve">Reserve a table</a>
+  <!-- MENÚ -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow">Menú · Temporada</p>
+          <h2 style="margin-top:.7rem">La carta, <em>sin ruido.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Precios con IVA incluido. Pan y aperitivo de la casa, 2,50 € por persona. Alergias: avísanos al reservar y adaptamos el plato.</p>
+      </div>
 
-  <script src="js/main.js"></script>
+      <div class="tabs" role="tablist" aria-label="Secciones del menú" data-reveal>
+        <button class="tab" role="tab" aria-selected="true" data-filter="entrantes">Entrantes</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="principales">Principales</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="postres">Postres</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="todo">Todo</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Entrantes -->
+        <article class="dish" data-cat="entrantes"><span class="num">01</span><h3>Tartar de atún rojo<span class="tag">Firma</span></h3><span class="price">18 €</span><p>Aguacate, soja curada, sésamo tostado y pan de cristal.</p></article>
+        <article class="dish" data-cat="entrantes"><span class="num">02</span><h3>Tomate de temporada</h3><span class="price">12 €</span><p>Ventresca, cebolla dulce, albahaca y aceite de oliva virgen extra.</p></article>
+        <article class="dish" data-cat="entrantes"><span class="num">03</span><h3>Croquetas de jamón ibérico</h3><span class="price">11 €</span><p>Bechamel de leche fresca, 6 unidades, alioli suave.</p></article>
+        <article class="dish" data-cat="entrantes"><span class="num">04</span><h3>Ensalada de burrata</h3><span class="price">14 €</span><p>Pesto de pistacho, rúcula y focaccia de la casa.</p></article>
+        <!-- Principales -->
+        <article class="dish" data-cat="principales" hidden><span class="num">05</span><h3>Pasta fresca al ragú<span class="tag">Firma</span></h3><span class="price">19 €</span><p>Tagliatelle hecho en casa, ragú de ternera de 6 horas, parmesano 24 meses.</p></article>
+        <article class="dish" data-cat="principales" hidden><span class="num">06</span><h3>Lubina a la brasa</h3><span class="price">26 €</span><p>Verduras de temporada, beurre blanc de limón y hierbas.</p></article>
+        <article class="dish" data-cat="principales" hidden><span class="num">07</span><h3>Solomillo al carbón</h3><span class="price">28 €</span><p>Puré de patata ahumada, jus de vino tinto y chalota glaseada.</p></article>
+        <article class="dish" data-cat="principales" hidden><span class="num">08</span><h3>Arroz meloso de setas</h3><span class="price">21 €</span><p>Setas de temporada, alioli de azafrán y queso curado rallado.</p></article>
+        <!-- Postres -->
+        <article class="dish" data-cat="postres" hidden><span class="num">09</span><h3>Tarta de queso horneada<span class="tag">Firma</span></h3><span class="price">9 €</span><p>Centro cremoso, galleta de mantequilla y frutos rojos.</p></article>
+        <article class="dish" data-cat="postres" hidden><span class="num">10</span><h3>Coulant de chocolate</h3><span class="price">10 €</span><p>Chocolate 70 %, helado de vainilla de Madagascar.</p></article>
+        <article class="dish" data-cat="postres" hidden><span class="num">11</span><h3>Crema catalana</h3><span class="price">8 €</span><p>Caramelo fino, canela y piel de naranja.</p></article>
+        <article class="dish" data-cat="postres" hidden><span class="num">12</span><h3>Fruta de temporada</h3><span class="price">7 €</span><p>Con sorbete de la casa y menta fresca.</p></article>
+      </div>
+
+      <p class="menu-note" data-reveal>
+        <span><strong>Menú del día</strong> (mar–vie, mediodía): 18 €</span>
+        <span><strong>Menú degustación</strong> 7 pases: 55 € · maridaje +30 €</span>
+        <span>Grupos de 8+: menú cerrado, consúltanos.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow">Galería</p>
+          <h2 style="margin-top:.7rem">Así se ve <em>Sabor.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Toca una foto para verla grande. Sin filtros: la luz es la del comedor y los platos, los de la carta.</p>
+      </div>
+      <div class="gallery">
+        <figure class="g-a" data-reveal data-caption="El plato firma de la casa"><img src="https://hiosvany83.github.io/sabor-demo/assets/img/hero.jpg" alt="Plato firma de Sabor" loading="lazy"><figcaption>El plato firma</figcaption></figure>
+        <figure class="g-b" data-reveal data-caption="Pasta fresca, hecha cada mañana"><img src="https://hiosvany83.github.io/sabor-demo/assets/img/pasta.jpg" alt="Pasta fresca de la casa" loading="lazy"><figcaption>Pasta de la casa</figcaption></figure>
+        <figure class="g-c" data-reveal data-caption="Detalle de mesa y servicio"><img src="https://hiosvany83.github.io/sabor-demo/assets/img/detail.jpg" alt="Detalle del servicio en mesa" loading="lazy"><figcaption>El detalle</figcaption></figure>
+        <figure class="g-d" data-reveal data-caption="El comedor, luz de tarde"><img src="https://hiosvany83.github.io/sabor-demo/assets/img/interior.jpg" alt="Comedor de Sabor" loading="lazy"><figcaption>El comedor</figcaption></figure>
+        <figure class="g-e" data-reveal data-caption="Postres del horno propio"><img src="https://hiosvany83.github.io/sabor-demo/assets/img/dessert.jpg" alt="Postre de la casa" loading="lazy"><figcaption>El postre</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEF -->
+  <section id="chef">
+    <div class="wrap chef-grid">
+      <img src="https://hiosvany83.github.io/sabor-demo/assets/img/chef.jpg" alt="Chef de Sabor trabajando en cocina" loading="lazy" data-reveal>
+      <div data-reveal>
+        <p class="eyebrow">El chef</p>
+        <h2 style="margin:.7rem 0 1rem">Cocinar poco, <em>pero bien.</em></h2>
+        <p class="lead">Quince años entre fogones y una obsesión: que cada plato sepa a lo que es. La carta cambia con el mercado; la exigencia, nunca.</p>
+        <blockquote>
+          “Si un plato necesita explicación, todavía no está terminado.”
+          <footer>— Chef y fundador de Sabor</footer>
+        </blockquote>
+        <a class="btn btn-ghost" href="#reservas">Ven a probarlo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS + HORARIOS -->
+  <section id="reservas">
+    <div class="wrap reserva-grid">
+      <div data-reveal>
+        <p class="eyebrow">Reservas y horarios</p>
+        <h2 style="margin:.7rem 0 1rem">Tu mesa, en <em>un minuto.</em></h2>
+        <p class="lead">Completa el formulario y te llevamos a WhatsApp con el mensaje ya escrito. Confirmamos en horario de cocina, normalmente en menos de una hora.</p>
+        <span class="open-badge" id="openBadge"><i aria-hidden="true"></i><span id="openText">Comprobando horario…</span></span>
+        <ul class="hours" id="hoursList" aria-label="Horario semanal">
+          <li data-day="1"><span>Lunes</span><span>Cerrado</span></li>
+          <li data-day="2"><span>Martes</span><span>13:00–16:00 · 20:00–23:30</span></li>
+          <li data-day="3"><span>Miércoles</span><span>13:00–16:00 · 20:00–23:30</span></li>
+          <li data-day="4"><span>Jueves</span><span>13:00–16:00 · 20:00–23:30</span></li>
+          <li data-day="5"><span>Viernes</span><span>13:00–16:00 · 20:00–00:00</span></li>
+          <li data-day="6"><span>Sábado</span><span>13:00–16:30 · 20:00–00:00</span></li>
+          <li data-day="0"><span>Domingo</span><span>13:00–16:30</span></li>
+        </ul>
+        <p class="form-hint" style="margin-top:1rem">Calle del Mercado 12 · 28004 Madrid<br>Grupos y eventos: escríbenos por WhatsApp.</p>
+      </div>
+
+      <form id="reservaForm" data-reveal novalidate>
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: María García" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="">Elige hora</option>
+              <optgroup label="Comida">
+                <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option>
+              </optgroup>
+              <optgroup label="Cena">
+                <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="personas">Personas</label>
+            <select id="personas" name="personas">
+              <option>1 persona</option><option selected>2 personas</option><option>3 personas</option>
+              <option>4 personas</option><option>5 personas</option><option>6 personas</option><option>7 o más (grupo)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="zona">Zona</label>
+            <select id="zona" name="zona">
+              <option>Sin preferencia</option><option>Interior</option><option>Terraza</option><option>Barra del chef</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notas">Notas (alergias, ocasión, trona…)</label>
+          <textarea id="notas" name="notas" rows="3" placeholder="Opcional"></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit" style="justify-content:center">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Enviar reserva por WhatsApp
+        </button>
+        <p class="form-hint" id="formHint">Sin registro. Se abre WhatsApp con tu reserva escrita; solo tienes que enviarla.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#inicio">Sabor<span>.</span></a>
+        <p style="margin-top:1rem;max-width:36ch">Cocina contemporánea de temporada en el centro de Madrid. Carta corta, producto de mercado y reservas por WhatsApp.</p>
+      </div>
+      <div>
+        <h3>Visítanos</h3>
+        <p>Calle del Mercado 12<br>28004 Madrid<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mercado+12+Madrid" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp de reservas</a><br>
+        <a href="mailto:hola@sabor.example">hola@sabor.example</a><br>
+        <a href="#menu">Menú</a> · <a href="#galeria">Galería</a> · <a href="#reservas">Reservar</a></p>
+      </div>
+    </div>
+    <div class="big-word" aria-hidden="true">sabor</div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Sabor. Plantilla premium de HaPpy Web.</span>
+      <span>Precios con IVA incluido.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+</a>
+
+<figure class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" id="lightboxClose" aria-label="Cerrar foto">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCap"></figcaption></div>
+</figure>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  /* ===== CONFIGURA AQUÍ EL NEGOCIO ===== */
+  var CONFIG = {
+    whatsapp: "34600000000",        /* <-- número real, con prefijo, sin + ni espacios */
+    negocio: "Sabor"
+  };
+  var waBase = "https://wa.me/" + CONFIG.whatsapp + "?text=";
+  document.getElementById("waFloat").href = waBase + encodeURIComponent("Hola " + CONFIG.negocio + ", quiero hacer una reserva.");
+  document.getElementById("footWa").href = waBase + encodeURIComponent("Hola " + CONFIG.negocio + ", tengo una consulta.");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Header al hacer scroll */
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* Modo oscuro (respeta el sistema, recuerda la elección) */
+  var root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+  var saved = null;
+  try{ saved = localStorage.getItem("sabor-theme"); }catch(e){}
+  if(saved){ root.dataset.theme = saved; }
+  else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches){ root.dataset.theme = "dark"; }
+  function syncThemeBtn(){
+    themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  }
+  syncThemeBtn();
+  themeBtn.addEventListener("click", function(){
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try{ localStorage.setItem("sabor-theme", root.dataset.theme); }catch(e){}
+    syncThemeBtn();
+  });
+
+  /* Marquee: duplicar para bucle continuo */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Tabs del menú */
+  var tabs = document.querySelectorAll(".tab"), dishes = document.querySelectorAll(".dish");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      var f = tab.dataset.filter;
+      dishes.forEach(function(d){ d.hidden = !(f === "todo" || d.dataset.cat === f); });
+    });
+  });
+
+  /* Lightbox de galería */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg"), lbCap = document.getElementById("lightboxCap");
+  document.querySelectorAll(".gallery figure").forEach(function(fig){
+    fig.setAttribute("tabindex","0"); fig.setAttribute("role","button");
+    function open(){
+      var img = fig.querySelector("img");
+      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = fig.dataset.caption || img.alt;
+      lb.classList.add("open"); document.body.style.overflow = "hidden";
+      document.getElementById("lightboxClose").focus();
+    }
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+  });
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; lbImg.src = ""; }
+  document.getElementById("lightboxClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLb(); });
+
+  /* Horario: día actual + abierto/cerrado ahora */
+  var SCHEDULE = { /* [apertura, cierre] en minutos, por getDay() */
+    0:[[780,990]], 1:[], 2:[[780,960],[1200,1410]], 3:[[780,960],[1200,1410]],
+    4:[[780,960],[1200,1410]], 5:[[780,960],[1200,1440]], 6:[[780,990],[1200,1440]]
+  };
+  var now = new Date(), mins = now.getHours()*60 + now.getMinutes();
+  var todayRow = document.querySelector('#hoursList li[data-day="' + now.getDay() + '"]');
+  if(todayRow) todayRow.classList.add("today");
+  var isOpen = (SCHEDULE[now.getDay()] || []).some(function(r){ return mins >= r[0] && mins < r[1]; });
+  var badge = document.getElementById("openBadge");
+  badge.classList.toggle("is-open", isOpen);
+  document.getElementById("openText").textContent = isOpen
+    ? "Abierto ahora · cocina en servicio"
+    : (now.getDay() === 1 ? "Hoy lunes cerramos · reserva para mañana" : "Ahora cerrado · reserva por WhatsApp");
+
+  /* Reserva -> WhatsApp */
+  var form = document.getElementById("reservaForm"), hint = document.getElementById("formHint");
+  var fecha = document.getElementById("fecha");
+  fecha.min = new Date().toISOString().split("T")[0];
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = document.getElementById("nombre").value.trim();
+    var hora = document.getElementById("hora").value;
+    if(!nombre || !fecha.value || !hora){
+      hint.textContent = "Falta tu nombre, la fecha o la hora. Complétalos y lo enviamos.";
+      hint.style.color = "var(--accent)";
+      (!nombre ? document.getElementById("nombre") : !fecha.value ? fecha : document.getElementById("hora")).focus();
+      return;
+    }
+    var fechaTxt = new Date(fecha.value + "T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+    var lineas = [
+      "Hola " + CONFIG.negocio + ", quiero reservar una mesa.",
+      "Nombre: " + nombre,
+      "Fecha: " + fechaTxt + " a las " + hora,
+      "Personas: " + document.getElementById("personas").value,
+      "Zona: " + document.getElementById("zona").value
+    ];
+    var notas = document.getElementById("notas").value.trim();
+    if(notas) lineas.push("Notas: " + notas);
+    window.open(waBase + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+    hint.textContent = "Se abrió WhatsApp con tu reserva escrita. Envía el mensaje y te confirmamos.";
+    hint.style.color = "";
+  });
+
+  /* Animación GSAP con fallback: sin GSAP o con movimiento reducido, todo visible */
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initGsap(){
+    if(reduced || !window.gsap) return;
+    if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo(".hero-img",{scale:1.14},{scale:1.02,duration:2.2,ease:"power2.out"});
+    gsap.utils.toArray("[data-reveal]").forEach(function(el){
+      var inHero = el.closest(".hero");
+      gsap.fromTo(el,{y:34,opacity:0},{
+        y:0,opacity:1,duration:.9,ease:"power3.out",
+        delay: inHero ? 0.15 : 0,
+        scrollTrigger: (!inHero && window.ScrollTrigger) ? {trigger:el,start:"top 88%"} : undefined
+      });
+    });
+    if(window.ScrollTrigger){
+      gsap.to(".hero-img",{yPercent:12,ease:"none",
+        scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+    }
+  }
+  if(document.readyState === "complete") initGsap();
+  else window.addEventListener("load", initGsap);
+})();
+</script>
 </body>
 </html>
